@@ -2,6 +2,7 @@ from fastapi import FastAPI, Depends, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from datetime import timedelta, datetime
 from typing import List, Set
+import os
 
 from app.models import (
     OrganizationCreate, OrganizationUpdate, OrganizationGet, 
@@ -21,13 +22,14 @@ from app.config import get_settings
 
 app = FastAPI(title="Multi-Tenant Organization Management API")
 
-# Token blacklist for logout functionality
+
 blacklisted_tokens: Set[str] = set()
 
-# CORS middleware - Updated to allow frontend
+ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS", "*").split(",")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # In production, specify exact origins
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
