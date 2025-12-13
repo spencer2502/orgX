@@ -14,9 +14,7 @@ A full-stack application for managing multiple organizations with role-based acc
 - [Project Structure](#project-structure)
 - [API Documentation](#api-documentation)
 - [Design Choices](#design-choices)
-- [Security](#security)
 - [Testing](#testing)
-- [Troubleshooting](#troubleshooting)
 
 ## 🎯 Overview
 
@@ -296,8 +294,8 @@ pip install -r requirements.txt
 In the backend folder, create `.env`:
 
 ```env
-MONGO_URI="mongodb+srv://amanalkar_db_user:AzAwz@orgx.yg6fzfp.mongodb.net/?appName=orgX"
-SECRET_KEY="your-super-secret-key-change-this-in-production-use-a-long-random-string"
+MONGO_URI="your mongodb uri"
+SECRET_KEY="your-super-secret"
 ALGORITHM="HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES=30
 ```
@@ -428,8 +426,48 @@ Once the backend is running, visit:
 | GET    | `/logs/all`                 | Get all system logs   | Super Admin       |
 | GET    | `/logs/organization/{name}` | Get organization logs | Admin/Super Admin |
 
-## 🔐 Security
-
 ## 🧪 Testing
 
-## 🔧 Troubleshooting
+### Default Credentials
+
+**Super Admin:**
+
+- Email: superadmin@admin.com
+- Password: SuperAdmin@123
+
+### Test Scenarios
+
+#### 1. Super Admin Flow
+
+```bash
+1. Login as super admin
+2. Create organization "TechCorp" with admin email test@techcorp.com
+3. View all organizations (should see TechCorp)
+4. View all logs (should see creation log)
+5. Logout
+6. Try to access /org/all without token (should fail)
+```
+
+#### 2. Admin Flow
+
+```bash
+1. Login as admin (test@techcorp.com)
+2. View organization details
+3. Try to view another organization (should fail - 403)
+4. Update organization name to "TechCorp Inc"
+5. View logs for your organization
+6. Logout
+```
+
+#### 3. Security Testing
+
+```bash
+1. Login and copy JWT token from localStorage
+2. Logout
+3. Try to use old token in API request
+4. Should receive "Token has been revoked" error
+```
+
+### Using Postman
+
+See docs/POSTMAN_GUIDE.md for detailed API testing instructions.
